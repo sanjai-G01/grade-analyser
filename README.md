@@ -1,39 +1,78 @@
-# Student Grade Analyzer
+# Grade Calculator
 
-A small Python command-line project for collecting student marks and producing an academic performance report. Built as an original Week 1 internship project using Python's standard library.
+Grade Calculator is a simple Streamlit app for calculating subject grades and SGPA. It asks only for subject details and does not collect personal information or save results to a database.
 
 ## Features
 
-- Enter multiple students and subjects in one run.
-- Validate names, subject names, and marks from 0 to 100.
-- Calculate each student's total and average.
-- Assign grades from A to F and report pass/fail status.
-- Show the class average and the student with the highest average.
-- Run automated tests with `unittest`.
+- Add or remove subjects.
+- Enter subject name, marks obtained, maximum marks, and credit.
+- Validate required values, positive marks and credits, and marks not exceeding maximum marks.
+- Calculate each subject's percentage, grade, and grade point.
+- Calculate total subjects, total credits, overall average percentage, SGPA, overall grade, and pass/fail result.
+- Display a subject-wise results table.
+- Configure grade boundaries, grade points, and the passing percentage.
+- Responsive interface without charts or sample results.
 
-## Grading Rules
+## Formulas
 
-| Average | Grade |
-| --- | --- |
-| 90-100 | A |
-| 80-89.99 | B |
-| 70-79.99 | C |
-| 60-69.99 | D |
-| Below 60 | F |
+For each subject:
 
-A student passes only if every subject mark is at least 40. If any subject mark is below 40, the student's overall grade is F and their status is FAIL.
+```text
+Subject percentage = Marks obtained / Maximum marks * 100
+```
+
+SGPA uses the credit-weighted grade point average:
+
+```text
+SGPA = Sum(Subject credit * Subject grade point) / Total credits
+```
+
+Overall average percentage is the arithmetic mean of the subject percentages. The app does not calculate or display a grand total of marks. Overall result is PASS only if every subject meets the configured passing percentage.
+
+## Grading configuration
+
+The included scale is a **generic editable example**, not an official Anna University or college grading system. It uses the cutoffs supplied for S, A+, A, B+, and B. The C+ cutoff and grade points below are example values for calculation only.
+
+| Minimum percentage | Grade | Example grade point |
+| --- | --- | --- |
+| 95 | S | 10 |
+| 85 | A+ | 9 |
+| 80 | A | 8 |
+| 75 | B+ | 7 |
+| 70 | B | 6 |
+| 65 | C+ | 5 |
+| 0 | C | 4 |
+
+The default passing percentage remains 40%. Update `GRADING_SCALE` and `PASSING_PERCENTAGE` in [grading_config.py](grading_config.py) to match your college's actual rules. The scale must include a boundary starting at 0, and boundaries should not repeat.
+
+## Technologies
+
+- Python 3.11+
+- Streamlit
+- Python `unittest`
+
+## Installation
+
+Open PowerShell in the project folder. Optionally create a virtual environment:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install Streamlit:
+
+```powershell
+py -m pip install -r requirements.txt
+```
 
 ## Run
 
-Python 3.9 or newer is recommended. No third-party packages are required.
-
-From this folder, run:
-
 ```powershell
-py grade_analyzer.py
+py -m streamlit run app.py
 ```
 
-Follow the prompts to enter the student count, subject names, and marks. Marks may include decimals.
+Enter one row per subject. Marks obtained, maximum marks, and credit must be greater than zero; marks obtained cannot exceed maximum marks. Add or remove rows as needed, then select **Calculate SGPA**.
 
 ## Test
 
@@ -41,28 +80,16 @@ Follow the prompts to enter the student count, subject names, and marks. Marks m
 py -m unittest discover -s tests -v
 ```
 
-## Project Structure
+Tests cover grade boundaries and points, credit-weighted SGPA, pass/fail, invalid and empty inputs, custom grading rules, and validation.
+
+## Project structure
 
 ```text
-grade-analyzer/
+grade-analyser/
+|-- app.py
 |-- grade_analyzer.py
-|-- tests/
-|   `-- test_grade_analyzer.py
-|-- .gitignore
-└-- README.md
+|-- grading_config.py
+|-- requirements.txt
+`-- tests/
+    `-- test_grade_analyzer.py
 ```
-
-## Publish to GitHub
-
-Create an empty repository on GitHub named `student-grade-analyzer` (do not add a README or `.gitignore` there). Then run these commands from this project folder, replacing the username with your GitHub username:
-
-```powershell
-git init
-git add .
-git commit -m "Build student grade analyzer"
-git branch -M main
-git remote add origin https://github.com/<your-username>/student-grade-analyzer.git
-git push -u origin main
-```
-
-After pushing, use the repository URL as your GitHub submission link. Add your own LinkedIn post URL to the internship dashboard after you publish your post.
